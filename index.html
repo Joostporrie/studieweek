@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studieweek · Mijn planning</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="planner.js"></script>
+</head>
+<body>
+<header><div class="brand"><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#4355cf"/><path d="M8 11L17 14L28 10V24L17 28L8 25Z" fill="#fff"/><path stroke="#4355cf" stroke-width="2" d="M17 14V28"/></svg>Studieweek</div><button id="today">Vandaag</button></header>
+<main>
+<p id="warning" role="alert" hidden>Opslaan lukt niet. Je wijzigingen verdwijnen als je deze pagina sluit.</p>
+<div class="row"><h1>Mijn planning</h1><button class="primary" id="add">＋ Nieuwe taak</button></div>
+<section class="calendar">
+<div class="row"><h2 id="month"></h2><div><button id="prev" aria-label="Vorige week">←</button> <button id="next" aria-label="Volgende week">→</button></div></div>
+<div id="week"></div>
+</section>
+<div class="layout">
+<section><div class="row"><h2 id="day"></h2><span id="duration"></span></div>
+<div id="tasks"></div>
+<button id="more">＋ Taak toevoegen</button>
+</section>
+<aside>
+<section class="summary"><h2>Deze week</h2><p id="score"></p><progress id="bar" max="1" value="0" aria-label="Weekvoortgang"></progress><p id="remaining"></p></section>
+<section class="focus"><h2>Focustimer</h2>
+<div id="modes"><button data-min="25">Focus</button><button data-min="5">Pauze</button></div>
+<output id="clock" aria-live="off">25:00</output><div role="status" id="notice"></div>
+<button id="start" class="primary">Start</button> <button id="reset">Reset</button></section>
+</aside>
+</div>
+<footer>Je planning wordt alleen in deze browser opgeslagen.</footer>
+</main>
+<dialog id="editor" aria-labelledby="heading">
+<form id="form">
+<div class="row"><h2 id="heading"></h2><button type="button" id="close" aria-label="Sluiten">×</button></div>
+<label>Wat ga je doen?<input name="task" required maxlength="100" placeholder="Bijv. hoofdstuk 6 oefenen" autofocus></label>
+<label>Vak<input name="subject" required maxlength="40" placeholder="Bijv. Natuurkunde"></label>
+<label>Datum<input name="date" type="date" min="1000-01-01" max="9999-12-31" required></label>
+<label>Studietijd in minuten<input name="minutes" type="number" min="1" max="1440" required></label>
+<div class="row"><button id="remove" type="button">Verwijderen</button><button class="primary">Opslaan</button></div>
+</form>
+</dialog>
+</body></html>
